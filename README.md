@@ -1,26 +1,81 @@
-# AuraAI-MVP-Portfolio# AuraAI MVP Portfolio
+# Peregrine Tech Lab
 
-Welcome to the portfolio for **AuraAI**, an AI-powered platform to automate customer support for small businesses, built using no-code tools like Bubble and Firebase.
+Landing page for **Peregrine Tech Lab** - The Innovation Lab of Peregrine Academy, showcasing cutting-edge AI tools for education at the MES Innovation Expo.
 
-[Read the full story on swaliht.in](https://swaliht.in/auraai-mvp)
+## 🚀 About
 
----
+Peregrine Tech Lab is the innovation arm of Peregrine Academy, dedicated to developing AI-powered solutions that transform education. This landing page showcases two flagship projects presented at the MES Innovation Expo:
 
-## Instructions for Stakeholders
+1. **AI JobHunter** - Instant Resume Analysis & Employability Score
+2. **Nukhba AI Tutor** - Voice-First Conversational AI for Exam Prep
 
-- Explore the [`docs/`](./docs/) folder for architecture details and charts.
-- View assets in the [`assets/`](./assets/) folder for the system diagram.
+## 🛠️ Tech Stack
 
-## Quick Links
+- **React 18** - Modern UI library
+- **TypeScript** - Type-safe development
+- **Vite** - Fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Lucide React** - Beautiful icon library
 
-- Architecture: [docs/architecture.md](./docs/architecture.md)
-- Charts: [docs/charts](./docs/charts)
-- Diagram: [assets/auraai-diagram.png](./assets/auraai-diagram.png)
+## 📦 Installation
 
-## Tech Stack
+```bash
+# Install dependencies
+npm install
 
-![Bubble](https://img.shields.io/badge/-Bubble-00C4B4?logo=bubble)
-![Firebase](https://img.shields.io/badge/-Firebase-FFCA28?logo=firebase)
-![Webflow](https://img.shields.io/badge/-Webflow-4353FF?logo=webflow)
+# Start development server
+npm run dev
 
-> **Note**: The architecture diagram is a PNG created in Lucidchart/Draw.io, stored in `assets/`.
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## 🎨 Features
+
+- **Dark Mode Design** - Modern tech lab aesthetic with dark theme
+- **Responsive Layout** - Optimized for all device sizes
+- **Gradient Animations** - Smooth visual effects
+- **Project Showcase** - Highlighting two AI innovation projects
+- **Vercel Ready** - Configured for seamless deployment
+
+## 🌐 Deployment
+
+This project is configured for deployment on Vercel. Simply connect your GitHub repository to Vercel and deploy.
+
+### Vercel Configuration
+
+The project includes:
+- `vite.config.ts` - Optimized Vite configuration
+- Proper build settings for Vercel
+- Base path configuration
+
+## 📝 Project Structure
+
+```
+├── src/
+│   ├── components/
+│   │   ├── Hero.tsx          # Hero section with CTA
+│   │   ├── Projects.tsx      # Projects showcase
+│   │   └── Footer.tsx        # Footer with copyright
+│   ├── data/
+│   │   └── projects.ts       # Project data
+│   ├── App.tsx              # Main app component
+│   ├── main.tsx             # Entry point
+│   └── index.css            # Global styles
+├── index.html               # HTML template
+├── vite.config.ts           # Vite configuration
+└── package.json             # Dependencies
+```
+
+## 🔗 Links
+
+- **Main University Site**: [peregrinehub.com](https://www.peregrinehub.com)
+- **AI JobHunter Demo**: [jobhunter-peregrine.vercel.app](https://jobhunter-peregrine.vercel.app)
+- **Nukhba AI Tutor Demo**: [nukhba-peregrine.vercel.app](https://nukhba-peregrine.vercel.app)
+
+## 📄 License
+
+© 2026 Peregrine Academy. Built for MES Innovation Expo.
