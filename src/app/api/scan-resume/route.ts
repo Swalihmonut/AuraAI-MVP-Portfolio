@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Send to OpenAI GPT-4o
-    const prompt = `Analyze this resume for a fresher job role. Give a score out of 100 and 3 bullet points for improvement.
+    const prompt = `Review this resume. Give a score out of 100, list 3 strengths, and list 3 improvements.
 
 Resume Text:
 ${resumeText}
@@ -60,10 +60,15 @@ ${resumeText}
 Please respond in the following JSON format:
 {
   "score": <number out of 100>,
-  "feedback": [
-    "<improvement point 1>",
-    "<improvement point 2>",
-    "<improvement point 3>"
+  "strengths": [
+    "<strength 1>",
+    "<strength 2>",
+    "<strength 3>"
+  ],
+  "improvements": [
+    "<improvement 1>",
+    "<improvement 2>",
+    "<improvement 3>"
   ]
 }`
 
@@ -96,7 +101,11 @@ Please respond in the following JSON format:
     const result = JSON.parse(responseContent)
 
     // Validate the response structure
-    if (typeof result.score !== 'number' || !Array.isArray(result.feedback)) {
+    if (
+      typeof result.score !== 'number' ||
+      !Array.isArray(result.strengths) ||
+      !Array.isArray(result.improvements)
+    ) {
       return NextResponse.json(
         { error: 'Invalid response format from AI' },
         { status: 500 }
@@ -106,7 +115,8 @@ Please respond in the following JSON format:
     return NextResponse.json({
       success: true,
       score: result.score,
-      feedback: result.feedback,
+      strengths: result.strengths,
+      improvements: result.improvements,
     })
   } catch (error) {
     console.error('Error scanning resume:', error)

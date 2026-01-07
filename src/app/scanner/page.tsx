@@ -1,11 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { Upload, FileText, Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
+import { Upload, FileText, Loader2, CheckCircle2, AlertCircle, TrendingUp, TrendingDown } from 'lucide-react'
 
 interface ScanResult {
   score: number
-  feedback: string[]
+  strengths: string[]
+  improvements: string[]
 }
 
 export default function ScannerPage() {
@@ -54,7 +55,8 @@ export default function ScannerPage() {
 
       setResult({
         score: data.score,
-        feedback: data.feedback,
+        strengths: data.strengths,
+        improvements: data.improvements,
       })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred')
@@ -178,19 +180,40 @@ export default function ScannerPage() {
               </p>
             </div>
 
-            {/* Feedback Card */}
+            {/* Strengths Card */}
             <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-xl p-8">
               <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                <FileText className="w-6 h-6 text-blue-400" />
-                Improvement Suggestions
+                <TrendingUp className="w-6 h-6 text-green-400" />
+                Strengths
               </h3>
               <ul className="space-y-4">
-                {result.feedback.map((point, index) => (
+                {result.strengths.map((point, index) => (
                   <li
                     key={index}
                     className="flex items-start gap-3 text-gray-300"
                   >
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600/20 border border-blue-500/50 flex items-center justify-center text-blue-400 font-semibold text-sm mt-0.5">
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-green-600/20 border border-green-500/50 flex items-center justify-center text-green-400 font-semibold text-sm mt-0.5">
+                      {index + 1}
+                    </span>
+                    <span className="flex-1 leading-relaxed">{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Improvements Card */}
+            <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-xl p-8">
+              <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                <TrendingDown className="w-6 h-6 text-yellow-400" />
+                Areas for Improvement
+              </h3>
+              <ul className="space-y-4">
+                {result.improvements.map((point, index) => (
+                  <li
+                    key={index}
+                    className="flex items-start gap-3 text-gray-300"
+                  >
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-yellow-600/20 border border-yellow-500/50 flex items-center justify-center text-yellow-400 font-semibold text-sm mt-0.5">
                       {index + 1}
                     </span>
                     <span className="flex-1 leading-relaxed">{point}</span>
