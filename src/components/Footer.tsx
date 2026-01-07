@@ -13,7 +13,7 @@ const Footer = () => {
           {/* Social Links */}
           <div className="flex gap-4">
             <a
-              href="https://www.peregrinehub.com"
+              href="https://github.com/Swalihmonut"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-blue-400 transition-colors"
@@ -22,7 +22,7 @@ const Footer = () => {
               <Github className="w-6 h-6" />
             </a>
             <a
-              href="https://www.peregrinehub.com"
+              href="https://www.linkedin.com/company/peregrine-academy"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-blue-400 transition-colors"
